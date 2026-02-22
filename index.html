@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interactive Elements - Kenyan Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #006600 0%, #009900 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .kenya-flag {
+            display: inline-block;
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(to bottom, 
+                black 33.33%, 
+                red 33.33%, 66.66%, 
+                green 66.66%);
+            margin: 0 10px;
+            border-radius: 2px;
+            vertical-align: middle;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f2f5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: #006600;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #006600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+        
+        .dropdown-container {
+            margin: 1.5rem 0;
+        }
+        
+        .dropdown-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .dropdown {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .dropdown:focus {
+            border-color: #006600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 102, 0, 0.1);
+        }
+        
+        .dropdown-result {
+            margin-top: 1rem;
+            padding: 1.5rem;
+            background-color: #f0fff0;
+            border-radius: 8px;
+            display: none;
+            border-left: 4px solid #009900;
+        }
+        
+        .city-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .city-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .city-flag {
+            width: 60px;
+            height: 40px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .city-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .detail-item {
+            background-color: #f8fff8;
+            padding: 0.8rem;
+            border-radius: 6px;
+        }
+        
+        .btn {
+            background-color: #006600;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background-color: #004d00;
+        }
+        
+        .modal-btn {
+            margin: 1rem 0;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #888;
+            line-height: 1;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #006600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 102, 0, 0.1);
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+            color: #777;
+        }
+        
+        .result-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid #009900;
+        }
+        
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .city-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Interactive JavaScript Demo <span class="kenya-flag"></span> Kenya Edition</h1>
+            <p class="subtitle">Explore Kenyan cities with interactive dropdowns, modals, and form validation. Built with JavaScript.</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="section">
+            <h2><i class="fas fa-city"></i> Kenyan Cities Dropdown</h2>
+            <p>Select a Kenyan city from the dropdown to learn about its unique features and attractions.</p>
+            
+            <div class="dropdown-container">
+                <label class="dropdown-label" for="city-dropdown">Choose a Kenyan city:</label>
+                <select id="city-dropdown" class="dropdown">
+                    <option value="">-- Select a Kenyan city --</option>
+                    <option value="nairobi">Nairobi</option>
+                    <option value="mombasa">Mombasa</option>
+                    <option value="kisumu">Kisumu</option>
+                    <option value="nakuru">Nakuru</option>
+                    <option value="eldoret">Eldoret</option>
+                    <option value="thika">Thika</option>
+                    <option value="malindi">Malindi</option>
+                    <option value="lamu">Lamu</option>
+                </select>
+            </div>
+            
+            <div id="dropdown-result" class="dropdown-result">
+                <!-- Content will be inserted by JavaScript -->
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-window-maximize"></i> Kenya Tourism Modal</h2>
+            <p>Click the button below to open a modal with information about visiting Kenya.</p>
+            
+            <button id="open-modal" class="btn modal-btn">Explore Kenya Tourism</button>
+            
+            <div id="modal-overlay" class="modal-overlay">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Welcome to Kenya <span class="kenya-flag"></span></h3>
+                        <button id="close-modal" class="close-modal">&times;</button>
+                    </div>
+                    <p>Kenya is a country in East Africa with coastline on the Indian Ocean. It encompasses savannah, lakelands, the dramatic Great Rift Valley, and mountain highlands.</p>
+                    <p>Key attractions in Kenya include:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Maasai Mara National Reserve:</strong> Famous for the annual wildebeest migration</li>
+                        <li><strong>Mount Kenya:</strong> Africa's second-highest mountain</li>
+                        <li><strong>Lamu Island:</strong> A UNESCO World Heritage Site with Swahili architecture</li>
+                        <li><strong>Nairobi National Park:</strong> Unique wildlife park bordering the capital city</li>
+                    </ul>
+                    <div style="margin-top: 1.5rem;">
+                        <button id="close-modal-btn" class="btn">Close Modal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-edit"></i> Kenyan Tourism Inquiry Form</h2>
+            <p>Submit this form to receive information about tourism opportunities in Kenya. All fields are validated.</p>
+            
+            <form id="registration-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your full name">
+                    <div id="name-error" class="error-message">Name must be at least 2 characters long</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email">
+                    <div id="email-error" class="error-message">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+                    <div id="phone-error" class="error-message">Please enter a valid phone number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="interest">Tourism Interest</label>
+                    <select id="interest" class="form-input">
+                        <option value="">-- Select your interest --</option>
+                        <option value="safari">Wildlife Safari</option>
+                        <option value="beach">Beach Holiday</option>
+                        <option value="cultural">Cultural Tourism</option>
+                        <option value="mountain">Mountain Climbing</option>
+                        <option value="business">Business Travel</option>
+                    </select>
+                    <div id="interest-error" class="error-message">Please select a tourism interest</div>
+                </div>
+                
+                <button type="submit" class="btn">Request Kenya Travel Info</button>
+                
+                <div id="form-success" class="success-message">
+                    Thank you! Your Kenya tourism inquiry has been submitted successfully.
+                </div>
+            </form>
+            
+            <div class="result-box">
+                <h3>Form Validation Rules:</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li><strong>Name:</strong> At least 2 characters</li>
+                    <li><strong>Email:</strong> Valid email format</li>
+                    <li><strong>Phone:</strong> Valid phone number (10+ digits)</li>
+                    <li><strong>Interest:</strong> Must select a tourism interest</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-star"></i> JavaScript Features Demonstrated</h2>
+            <p>This interactive demo showcases the following JavaScript functionality with a Kenyan theme:</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Event Listeners</h3>
+                    <p>JavaScript responds to dropdown selection, button clicks, and form submissions with event listeners.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>DOM Manipulation</h3>
+                    <p>Dynamic content updates for Kenyan city information without page reloads.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Form Validation</h3>
+                    <p>Real-time validation of tourism inquiry form with instant user feedback.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="container">
+        <p>Kenya Interactive JavaScript Demo &copy; 2023 | Created with HTML, CSS & Vanilla JavaScript</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Featuring cities of Kenya: Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Thika, Malindi, Lamu</p>
+    </footer>
+
+    <script>
+        // ========== KENYAN CITIES DROPDOWN FUNCTIONALITY ==========
+        const cityDropdown = document.getElementById('city-dropdown');
+        const dropdownResult = document.getElementById('dropdown-result');
+        
+        // Kenyan city information
+        const kenyanCities = {
+            "nairobi": {
+                name: "Nairobi",
+                description: "Nairobi is Kenya's capital and largest city. Known as the 'Green City in the Sun', it's the economic and cultural hub of East Africa.",
+                population: "4.4 million",
+                founded: "1899",
+                elevation: "1,795 m",
+                attractions: "Nairobi National Park, Giraffe Centre, Karen Blixen Museum",
+                fact: "Nairobi National Park is the only wildlife park in the world located within a capital city.",
+                color: "#006600"
+            },
+            "mombasa": {
+                name: "Mombasa",
+                description: "Mombasa is a coastal city in Kenya and the country's oldest and second-largest city. It's a major tourism center with beautiful beaches.",
+                population: "1.2 million",
+                founded: "900 AD",
+                elevation: "50 m",
+                attractions: "Fort Jesus, Diani Beach, Mombasa Marine Park",
+                fact: "Mombasa Island is connected to the mainland by bridges and ferries, and has been a trading hub for centuries.",
+                color: "#FF0000"
+            },
+            "kisumu": {
+                name: "Kisumu",
+                description: "Kisumu is Kenya's third-largest city and the principal city of western Kenya. It's located on the shores of Lake Victoria.",
+                population: "500,000",
+                founded: "1901",
+                elevation: "1,131 m",
+                attractions: "Lake Victoria, Impala Sanctuary, Kit Mikayi",
+                fact: "Kisumu is known as the 'Lake City' and is an important inland port on Lake Victoria.",
+                color: "#009900"
+            },
+            "nakuru": {
+                name: "Nakuru",
+                description: "Nakuru is the fourth-largest city in Kenya and the capital of Nakuru County. It's situated in the Great Rift Valley.",
+                population: "570,000",
+                founded: "1904",
+                elevation: "1,850 m",
+                attractions: "Lake Nakuru National Park, Menengai Crater, Hyrax Hill",
+                fact: "Lake Nakuru National Park is famous for its flamingos, sometimes numbering over a million birds.",
+                color: "#0000FF"
+            },
+            "eldoret": {
+                name: "Eldoret",
+                description: "Eldoret is the fifth-largest city in Kenya and the capital of Uasin Gishu County. It's known as the home of champions for producing world-class athletes.",
+                population: "475,000",
+                founded: "1910",
+                elevation: "2,100 m",
+                attractions: "Eldoret Museum, Kipchoge Keino Stadium, Saiwa Swamp National Park",
+                fact: "Eldoret is the birthplace of many world-record holding long-distance runners including Eliud Kipchoge.",
+                color: "#800080"
+            },
+            "thika": {
+                name: "Thika",
+                description: "Thika is an industrial town in Kiambu County, known for its pineapple plantations and manufacturing industries.",
+                population: "280,000",
+                founded: "1900",
+                elevation: "1,531 m",
+                attractions: "Chania Falls, Fourteen Falls, Thika River",
+                fact: "Thika is home to the largest pineapple plantation in Kenya and supplies most of the country's processed pineapple.",
+                color: "#FF6600"
+            },
+            "malindi": {
+                name: "Malindi",
+                description: "Malindi is a coastal town in Kilifi County, known for its coral reefs, beaches, and historical Swahili architecture.",
+                population: "120,000",
+                founded: "13th Century",
+                elevation: "0 m",
+                attractions: "Malindi Marine Park, Vasco da Gama Pillar, Gedi Ruins",
+                fact: "Malindi has been a Swahili settlement since the 13th century and was visited by Vasco da Gama in 1498.",
+                color: "#00CCCC"
+            },
+            "lamu": {
+                name: "Lamu",
+                description: "Lamu is a small town on Lamu Island, part of the Lamu Archipelago. It's a UNESCO World Heritage Site known for its preserved Swahili architecture.",
+                population: "25,000",
+                founded: "1370",
+                elevation: "15 m",
+                attractions: "Lamu Old Town, Lamu Museum, Shela Beach",
+                fact: "Lamu Old Town is the oldest and best-preserved Swahili settlement in East Africa, with no cars on the island - only donkeys and boats.",
+                color: "#CC9900"
+            }
+        };
+        
+        // Event listener for dropdown change
+        cityDropdown.addEventListener('change', function() {
+            const selectedValue = this.value;
+            
+            if (selectedValue && kenyanCities[selectedValue]) {
+                const city = kenyanCities[selectedValue];
+                
+                // Show result box with selected city info
+                dropdownResult.style.display = 'block';
+                dropdownResult.innerHTML = `
+                    <div class="city-info">
+                        <div class="city-header">
+                            <div style="background-color: ${city.color}; width: 60px; height: 40px; border-radius: 4px;"></div>
+                            <div>
+                                <h3 style="margin: 0; color: #2c3e50;">${city.name}</h3>
+                                <p style="margin: 5px 0 0 0; color: #666;">${city.description}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="city-details">
+                            <div class="detail-item">
+                                <strong>Population:</strong> ${city.population}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Founded:</strong> ${city.founded}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Elevation:</strong> ${city.elevation}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Key Attractions:</strong> ${city.attractions}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item" style="grid-column: 1 / -1;">
+                            <strong>Interesting Fact:</strong> ${city.fact}
+                        </div>
+                    </div>
+                `;
+                
+                // Update border color to match city theme
+                dropdownResult.style.borderLeftColor = city.color;
+            } else {
+                // Hide result box if no selection
+                dropdownResult.style.display = 'none';
+            }
+        });
+        
+        // ========== MODAL FUNCTIONALITY ==========
+        const openModalBtn = document.getElementById('open-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const closeModalBtn2 = document.getElementById('close-modal-btn');
+        const modalOverlay = document.getElementById('modal-overlay');
+        
+        // Open modal when button is clicked
+        openModalBtn.addEventListener('click', function() {
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+        
+        // Close modal functions
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        // Add event listeners to close buttons
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalBtn2.addEventListener('click', closeModal);
+        
+        // Close modal when clicking outside the modal content
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+        
+        // ========== FORM VALIDATION ==========
+        const registrationForm = document.getElementById('registration-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const interestInput = document.getElementById('interest');
+        
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const phoneError = document.getElementById('phone-error');
+        const interestError = document.getElementById('interest-error');
+        const formSuccess = document.getElementById('form-success');
+        
+        // Validation functions
+        function validateName() {
+            const name = nameInput.value.trim();
+            if (name.length < 2) {
+                nameError.style.display = 'block';
+                nameInput.style.borderColor = '#e74c3c';
+                return false;
+            } else {
+                nameError.style.display = 'none';
+                nameInput.style.borderColor = '#2ecc71';
+                return true;
+            }
+        }
+        
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailPattern.test(email)) {
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = '#e74c3c';
+                return false;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = '#2ecc71';
+                return true;
+            }
+        }
+        
+        function validatePhone() {
+            const phone = phoneInput.value.trim();
+            // Remove any non-digit characters
+            const digitsOnly = phone.replace(/\D/g, '');
+            
+            if (digitsOnly.length < 10) {
+                phoneError.style.display = 'block';
+                phoneInput.style.borderColor = '#e74c3c';
+                return false;
+            } else {
+                phoneError.style.display = 'none';
+                phoneInput.style.borderColor = '#2ecc71';
+                return true;
+            }
+        }
+        
+        function validateInterest() {
+            const interest = interestInput.value;
+            
+            if (!interest) {
+                interestError.style.display = 'block';
+                interestInput.style.borderColor = '#e74c3c';
+                return false;
+            } else {
+                interestError.style.display = 'none';
+                interestInput.style.borderColor = '#2ecc71';
+                return true;
+            }
+        }
+        
+        // Real-time validation as user types
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        phoneInput.addEventListener('input', validatePhone);
+        interestInput.addEventListener('change', validateInterest);
+        
+        // Form submission handler
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent actual form submission
+            
+            // Run all validations
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isInterestValid = validateInterest();
+            
+            // If all validations pass
+            if (isNameValid && isEmailValid && isPhoneValid && isInterestValid) {
+                // Show success message
+                formSuccess.style.display = 'block';
+                
+                // Reset form after 3 seconds
+                setTimeout(function() {
+                    registrationForm.reset();
+                    formSuccess.style.display = 'none';
+                    
+                    // Reset border colors
+                    const inputs = [nameInput, emailInput, phoneInput, interestInput];
+                    inputs.forEach(input => {
+                        input.style.borderColor = '#ddd';
+                    });
+                    
+                    // Hide error messages
+                    const errorMessages = [nameError, emailError, phoneError, interestError];
+                    errorMessages.forEach(error => {
+                        error.style.display = 'none';
+                    });
+                }, 3000);
+            } else {
+                // Hide success message if validation fails
+                formSuccess.style.display = 'none';
+            }
+        });
+        
+        // ========== ADDITIONAL INTERACTIVITY ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add a subtle animation to feature cards on load
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Initialize dropdown with Nairobi selected for demo purposes
+            cityDropdown.value = "nairobi";
+            
+            // Trigger the change event to show Nairobi info
+            const changeEvent = new Event('change');
+            cityDropdown.dispatchEvent(changeEvent);
+        });
+    </script>
+</body>
+</html>
